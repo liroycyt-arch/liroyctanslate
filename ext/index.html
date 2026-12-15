@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>LC Translate+</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="panel" id="panel">
+
+<header>
+  <div class="logo">LC</div>
+  <div class="brand">LC Translate+<small>גרסה 1.0.0</small></div>
+  <div class="sp"></div>
+  <button class="ib" id="gear" title="הגדרות" aria-label="הגדרות">⚙</button>
+  <button class="ib" id="help" title="עזרה" aria-label="עזרה">?</button>
+</header>
+
+<section>
+  <h2><span class="dot"></span>פרויקט<span class="chev">▾</span></h2>
+  <div class="body">
+    <div class="grid">
+      <div class="stat"><span>קומפוזיציה</span><b id="pName">—</b></div>
+      <div class="stat"><span>משך</span><b id="pDur">—</b></div>
+      <div class="stat"><span>רזולוציה</span><b id="pRes">—</b></div>
+      <div class="stat"><span>שכבות טקסט</span><b id="pTxt">—</b></div>
+    </div>
+    <div class="row"><button class="btn" id="btnRefresh">רענן מהפרויקט</button></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="dot"></span>בחירת מקור<span class="chev">▾</span></h2>
+  <div class="body">
+    <label class="f">שכבות טקסט לתרגום <span id="selCount" style="color:var(--cy)"></span></label>
+    <div class="lyrs" id="lyrList"></div>
+    <div class="pills" style="margin-top:8px">
+      <button class="btn" id="selAll">בחר הכול</button>
+      <button class="btn" id="selNone">נקה</button>
+      <button class="btn" id="selAE">לפי הבחירה ב-After Effects</button>
+    </div>
+    <div class="row">
+      <div><label class="f">שכבת אודיו</label><select id="audSel"></select></div>
+    </div>
+    <div class="row">
+      <div><label class="f">שפת מקור</label><select id="srcLang"></select></div>
+      <div><label class="f">שפת יעד</label><select id="tgtLang"></select></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="dot"></span>זיהוי ותרגום<span class="chev">▾</span></h2>
+  <div class="body">
+    <label class="f">סגנון תרגום</label>
+    <div class="seg" id="styleSeg"><button data-v="natural" class="on">טבעי</button><button data-v="accurate">מדויק</button><button data-v="cinematic">קולנועי</button></div>
+    <div class="row"><button class="btn pri" id="btnAnalyze">נתח אודיו</button></div>
+    <div class="pr"><div class="t"><span>זיהוי דיבור</span><span id="pRec">0%</span></div><div class="bar"><i id="bRec" style="width:0%"></i></div></div>
+    <div class="pr"><div class="t"><span>תרגום</span><span id="pTr">0%</span></div><div class="bar"><i id="bTr" style="width:0%"></i></div></div>
+    <div class="pr"><div class="t"><span>רמת ביטחון בזיהוי</span><span id="conf">—</span></div><div class="bar"><i id="bConf" style="width:0%;background:linear-gradient(90deg,#1f8a62,var(--ok))"></i></div></div>
+    <div class="note" id="stage" style="text-align:start">מוכן.</div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="dot"></span>עיצוב<span class="chev">▾</span></h2>
+  <div class="body">
+    <div class="tg"><div>שמור על העיצוב המקורי<small>כשהאפשרות פעילה, משתנה רק תוכן הטקסט</small></div><label class="sw"><input type="checkbox" id="fDesign" checked><s></s></label></div>
+    <div class="tg"><div>התאמת גודל טקסט אוטומטית<small>מקטינה גופן כשהתרגום ארוך מהמקור (נעול כשהעיצוב נשמר)</small></div><label class="sw"><input type="checkbox" id="fFit"><s></s></label></div>
+    <div class="tg"><div>שמור על שבירות השורה המקוריות<small>מחלק את התרגום לאותו מספר שורות (נעול כשהעיצוב נשמר)</small></div><label class="sw"><input type="checkbox" id="fBreaks"><s></s></label></div>
+    <div class="hint">צבעים, גופן, אנימציה, דהייה (פייד), קיפריימים ואפקטים נשמרים תמיד: התוסף משנה רק את מאפיין הטקסט של השכבה.</div>
+    <div class="row">
+      <div><label class="f">אותיות גדולות וקטנות</label><select id="capSel"><option value="keep">שמור על המקור</option><option value="sentence">משפט רגיל</option><option value="upper">כל האותיות גדולות</option><option value="lower">כל האותיות קטנות</option><option value="title">כל מילה באות גדולה</option></select></div>
+      <div><label class="f">רגישות התאמה לשכבה</label><select id="tol"><option value="strict">מחמירה</option><option value="normal" selected>רגילה</option><option value="loose">מתירנית</option></select></div>
+    </div>
+  </div>
+</section>
+
+<section class="closed">
+  <h2><span class="dot"></span>תבניות<span class="chev">▾</span></h2>
+  <div class="body">
+    <label class="f">תבנית פעילה</label>
+    <select id="presetSel"></select>
+    <div class="pills" style="margin-top:8px">
+      <button class="btn" id="psSave">שמור כחדשה</button>
+      <button class="btn" id="psUpd">עדכן</button>
+      <button class="btn" id="psRen">שנה שם</button>
+      <button class="btn" id="psDup">שכפל</button>
+      <button class="btn" id="psDef">קבע כברירת מחדל</button>
+      <button class="btn" id="psDel">מחק</button>
+      <button class="btn" id="psExp">ייצוא</button>
+      <button class="btn" id="psImp">ייבוא</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="dot"></span>תצוגה מקדימה<span class="chev">▾</span></h2>
+  <div class="body">
+    <div class="cards" id="rows"><div class="note">לחץ על "נתח אודיו" כדי לקבל את התמלול לבדיקה.</div></div>
+    <div class="note" id="rowsNote"></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="dot"></span>פעולות<span class="chev">▾</span></h2>
+  <div class="body">
+    <div class="row" style="margin-top:0"><button class="btn" id="btnPrev">תצוגת תרגום</button><button class="btn pri" id="btnApply">החל תרגום</button></div>
+    <div class="row"><button class="btn" id="btnCancel">ביטול</button><button class="btn warn" id="btnRestore">שחזר טקסט מקורי</button></div>
+    <div class="row"><button class="btn" id="btnCopy">העתק את כל התרגום</button></div>
+    <div class="note">גיבוי נשמר אוטומטית לפני כל החלה, והפעולה נכנסת לקבוצת ביטול (Undo) אחת ב-After Effects.</div>
+  </div>
+</section>
+
+<section class="closed">
+  <h2><span class="dot"></span>כלים מהירים<span class="chev">▾</span></h2>
+  <div class="body">
+    <div class="qt">
+      <button class="btn" data-q="res">מנהל רזולוציה<small>720p עד 4K</small></button>
+      <button class="btn" data-q="rnd">תור רינדור<small>After Effects ו-Media Encoder</small></button>
+      <button class="btn" data-q="exp">כתוביות<small>ייצוא וייבוא TXT ו-SRT</small></button>
+      <button class="btn" data-q="lay">כלי שכבות<small>ריקות, כפילויות, חפיפות</small></button>
+    </div>
+    <div class="sub" id="qsub" style="display:none"></div>
+  </div>
+</section>
+
+<footer>פותח על ידי Liroy C · <b>LC Translate+</b> גרסה 1.0.0</footer>
+</div>
+
+<div id="toast"></div>
+
+<div class="ov" id="ovSet"><div class="sheet" role="dialog" aria-label="הגדרות">
+  <div class="grab"></div><h3>הגדרות</h3>
+  <div class="blk"><label class="f">מפתח API של Groq</label>
+    <input type="text" id="keyIn" autocomplete="off" spellcheck="false" style="direction:ltr;-webkit-text-security:disc" placeholder="gsk_...">
+    <div class="pills" style="margin-top:8px"><button class="btn" id="keyShow">הצג / הסתר</button><button class="btn" id="keyTest">בדוק חיבור</button></div>
+    <div class="note" id="keyNote" style="text-align:start"></div>
+  </div>
+  <div class="box">
+    <b>איך משיגים מפתח חינמי?</b>
+    <ol class="res">
+      <li>היכנס ל-<a data-url="https://console.groq.com/keys">console.groq.com/keys</a> והירשם (ללא כרטיס אשראי).</li>
+      <li>לחץ Create API Key, העתק את המפתח והדבק אותו למעלה.</li>
+    </ol>
+    <div class="hint" style="margin-top:8px">Groq מספקת את זיהוי הדיבור (Whisper) ואת התרגום עם אותו מפתח. לפי המידע שפורסם, במסלול החינמי יש עד 20 בקשות בדקה, כשעתיים של אודיו בשעה (8 שעות ביום) וקובץ עד 25MB לבקשה. התוסף מפצל אודיו ארוך לקטעים. המגבלות עשויות להשתנות, ופרטים עדכניים בעמוד של Groq.</div>
+  </div>
+  <div class="blk"><label class="f">מודל זיהוי דיבור</label><select id="sttSel"><option value="whisper-large-v3-turbo">whisper-large-v3-turbo (מהיר וחסכוני)</option><option value="whisper-large-v3">whisper-large-v3 (מדויק יותר)</option></select></div>
+  <div class="blk"><label class="f">מודל תרגום</label><input type="text" id="llmIn" style="direction:ltr"></div>
+  <div class="blk"><label class="f">נתיב ffmpeg (ריק = אוטומטי)</label><input type="text" id="ffIn" style="direction:ltr" placeholder="C:\ffmpeg\bin\ffmpeg.exe">
+    <div class="pills" style="margin-top:8px"><button class="btn" id="ffDl">הורד ffmpeg אוטומטית</button></div>
+    <div class="note" id="ffNote" style="text-align:start"></div></div>
+  <div class="blk"><label class="f">גודל ממשק</label><input type="range" id="zm" min="85" max="125" value="100" aria-label="גודל ממשק"></div>
+  <div class="row" style="margin-top:18px"><button class="btn" id="setClose">סגור</button><button class="btn pri" id="setSave">שמור</button></div>
+</div></div>
+
+<div class="ov" id="ovHelp"><div class="sheet" role="dialog" aria-label="עזרה">
+  <div class="grab"></div><h3>איך משתמשים</h3>
+  <ol class="res">
+    <li>פתח קומפוזיציה ב-After Effects ולחץ "רענן מהפרויקט".</li>
+    <li>סמן את שכבות הטקסט, בחר את שכבת האודיו עם הדיאלוג ואת שפות המקור והיעד.</li>
+    <li>לחץ "נתח אודיו" ובדוק את הדיבור שזוהה. אפשר לתקן אותו ישירות בשדה.</li>
+    <li>לחץ "תצוגת תרגום", ערוך, האזן ואשר שורות. שורות עם מסגרת כתומה דורשות אישור ידני.</li>
+    <li>לחץ "החל תרגום". אפשר לשחזר בכל רגע עם "שחזר טקסט מקורי" או Ctrl+Z.</li>
+  </ol>
+  <div class="row" style="margin-top:16px"><button class="btn pri" id="helpClose">סגור</button></div>
+</div></div>
+
+<div class="ov c" id="modal"><div class="sheet">
+  <h3 id="mTitle"></h3><div class="hint" id="mMsg" style="white-space:pre-line"></div>
+  <input type="text" id="mIn" style="margin-top:10px;display:none">
+  <div class="row" style="margin-top:16px"><button class="btn" id="mNo">ביטול</button><button class="btn pri" id="mOk">אישור</button></div>
+</div></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
